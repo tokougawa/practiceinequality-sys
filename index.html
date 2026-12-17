@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f5ff">
+<title>Systems of equations and inequalities review</title>
+<meta name="claude:search" content="A short Algebra I practice test on systems of equations and inequalities, built for a classroom smart board and about 10 minutes long. It mirrors a unit test: two multiple-choice questions, solving a system, a word problem, a test-points table and graphing an inequality system. The question stays pinned at the top, and an I still don’t get it button reveals one help step at a time, including an animated graphing walkthrough.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f3f5ff;--card:#fff;--ink:#1d2140;--muted:#646a8c;--line:#e3e6f3;--soft:#f6f7fd;--brand:#4b3fd6;--brandS:#ecebff;--c1:#2f6bd8;--c1s:#e8f0fd;--c2:#d6336c;--c2s:#fdecf2;--ok:#11845b;--okS:#e6f6ee;--bad:#b9450c;--badS:#fff2e9;--grid:#e4e7f3;--axis:#2a2f55;--tick:#5d6385;--okB:#a9dcc5;--badB:#f3c4a6;--brandB:#c9c4f6;--c2B:#f2b3c9;--dotD:#9fd2bb;--focus:#b7b1f2;--fs:17px;
+--math:"Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#11132a;--card:#1a1d3a;--ink:#eceefe;--muted:#a6abcf;--line:#2d3160;--soft:#22254a;--brand:#8f86ff;--brandS:#2b2a5c;--c1:#6aa0ff;--c1s:#1f2e55;--c2:#ff6f9f;--c2s:#45203a;--ok:#4fd39b;--okS:#173b30;--bad:#ffa36b;--badS:#43281a;--grid:#2a2e58;--axis:#c9ccec;--tick:#a6abcf;--okB:#2c6e55;--badB:#7a4a2c;--brandB:#4b479a;--c2B:#7a3557;--dotD:#2c6e55;--focus:#4b479a}}
+:root[data-theme=dark]{--bg:#11132a;--card:#1a1d3a;--ink:#eceefe;--muted:#a6abcf;--line:#2d3160;--soft:#22254a;--brand:#8f86ff;--brandS:#2b2a5c;--c1:#6aa0ff;--c1s:#1f2e55;--c2:#ff6f9f;--c2s:#45203a;--ok:#4fd39b;--okS:#173b30;--bad:#ffa36b;--badS:#43281a;--grid:#2a2e58;--axis:#c9ccec;--tick:#a6abcf;--okB:#2c6e55;--badB:#7a4a2c;--brandB:#4b479a;--c2B:#7a3557;--dotD:#2c6e55;--focus:#4b479a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Lexend,"Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--card);border-bottom:1px solid var(--line);flex:none}
+.top .in{max-width:1680px;margin:0 auto;padding:6px 16px;display:flex;align-items:center;gap:10px}
+.logo{width:32px;height:32px;border-radius:9px;background:#4b3fd6;display:flex;align-items:center;justify-content:center;flex:none}
+.brand{font-weight:600;font-size:16px;white-space:nowrap}
+.top .sp{flex:1}
+.ib{border:0;background:none;display:flex;align-items:center;gap:6px;cursor:pointer;padding:6px 10px;border-radius:9px;font-size:13px;min-height:40px;white-space:nowrap}
+.ib:hover{background:var(--brandS)}
+.ib b{font-size:15px}
+.ib:focus-visible,.btn:focus-visible,.tp:focus-visible,.ch:focus-visible,.stp:focus-visible,.chip:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+@media(max-width:700px){.ib span{display:none}}
+nav.steps{display:flex;align-items:center;overflow-x:auto;padding:8px 2px;flex:none}
+.tp{flex:none;display:flex;align-items:center;gap:7px;border:0;background:none;font-size:13.5px;padding:6px 11px 6px 6px;border-radius:999px;cursor:pointer;white-space:nowrap;min-height:38px}
+.tp .n{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;background:var(--card);flex:none}
+.tp:hover{background:var(--soft)}
+.tp.on{background:var(--brandS);font-weight:600}
+.tp.on .n{background:var(--brand);border-color:var(--brand);color:#fff}
+.tp.done .n{background:var(--okS);border-color:var(--ok);color:var(--ok)}
+.tp.on.done .n{background:var(--brand);border-color:var(--brand);color:#fff}
+.conn{flex:1 0 10px;height:1.5px;background:var(--line);min-width:10px}
+</style>
+<header class="top"><div class="in">
+  <div class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M2 16 L18 4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M2 5 L18 15" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="3 2.5"/><circle cx="10" cy="10" r="2.6" fill="#fff"/></svg></div>
+  <div class="brand">Practice test · Systems &amp; inequalities</div>
+  <div class="sp"></div>
+  <button class="ib" id="smBtn" title="Smaller text"><b>A−</b></button>
+  <button class="ib" id="lgBtn" title="Bigger text"><b>A+</b></button>
+  <button class="ib" id="swapBtn" title="Swap the graph and steps sides"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5h11l-3-3M14 11H3l3 3"/></svg><span>Swap sides</span></button>
+  <button class="ib" id="resetBtn" title="Start over"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8a5 5 0 1 0 1.5-3.5"/><path d="M3 2.5V5h2.5"/></svg><span>Start over</span></button>
+  <button class="ib" id="fsBtn" title="Full screen"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg><span>Full screen</span></button>
+</div></header>
+
+<style>
+.wrap{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;max-width:1680px;margin:0 auto;padding:0 16px 12px}
+.stage{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:14px}
+.swap .gp{order:2}
+.pane{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 1px 2px rgba(30,35,90,.05),0 10px 28px rgba(30,35,90,.06);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.gh{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;color:var(--muted);padding:6px 10px 0 16px;flex:none}
+.gh .t{display:flex;align-items:center;gap:7px}
+.gw{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:2px 10px}
+.plane{width:100%;height:100%;display:block;touch-action:manipulation}
+.plane.clk{cursor:crosshair}
+.cap{text-align:center;font-size:14px;color:var(--muted);padding:2px 12px 10px;flex:none}
+.plane .g{stroke:var(--grid);stroke-width:1}
+.plane .ax{stroke:var(--axis);stroke-width:1.6}
+.plane .tk{fill:var(--tick);font:10.5px Lexend,system-ui,sans-serif}
+.plane .al{fill:var(--axis);font:italic 15px var(--math)}
+.plane .pl{font:600 11px Lexend,system-ui,sans-serif}
+.zoomed .gp{position:fixed;top:12px;left:12px;right:12px;bottom:12px;z-index:40;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.zoomed::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,18,45,.45);z-index:39}
+@media(max-width:900px),(max-height:540px){
+ html,body{height:auto}body{display:block}.wrap{display:block}.stage{display:flex;flex-direction:column}
+ .gp{order:2}.swap .gp{order:2}.gw{display:block}.plane{height:auto;max-height:80vh}}
+</style>
+<div class="wrap">
+<nav class="steps" id="topics" aria-label="Lesson topics"></nav>
+<div class="stage">
+  <section class="pane gp" aria-label="Coordinate plane">
+    <div class="gh"><span class="t"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 14V2M2 14h12"/><path d="M4 11l3-4 3 2 4-5"/></svg>Coordinate plane</span>
+      <button class="ib" id="zoomBtn" aria-label="Enlarge graph" title="Enlarge graph"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14M7 5v4M5 7h4"/></svg></button></div>
+    <div class="gw" id="graph"></div>
+    <div class="cap" id="cap"></div>
+  </section>
+
+<style>
+.lp{font-size:var(--fs)}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;padding:10px 14px;border-bottom:1px solid var(--line);flex:none}
+.bar .sp{flex:1}
+.lab{display:flex;align-items:center;gap:10px;font-size:.78em;font-weight:600;color:var(--brand);flex:1 1 auto;min-width:0;flex-wrap:wrap;row-gap:2px}
+.bar .btn{flex:none}
+.cnt{color:var(--muted);font-weight:500}
+.dots{display:flex;gap:4px}
+.dots i{width:12px;height:5px;border-radius:3px;background:var(--line);display:block}
+.dots i.d{background:var(--dotD)}
+.dots i.c{background:var(--brand);width:20px}
+.dots.many i{width:6px}.dots.many i.c{width:14px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--line);flex:none}
+.tools:empty{display:none}
+.body{flex:1;min-height:0;overflow:auto;padding:14px 20px 20px}
+h2{font-size:1.32em;margin:0 0 .55em;font-weight:600;line-height:1.2}
+.m{font-family:var(--math);font-size:1.12em;white-space:nowrap}
+.m i{font-style:italic}
+.rules{display:grid;gap:.45em;margin:0 0 .8em}
+.rule{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:.5em .85em;border-radius:10px;border-left:4px solid var(--c);background:var(--cs)}
+.rule b{font-size:.75em;font-weight:600;color:var(--c)}
+.rule .m{font-size:1.25em}
+.intro{margin:0 0 .7em}
+.ask{font-weight:600;margin:.6em 0 .5em}
+.slist{display:grid;gap:.45em}
+.stp{display:flex;gap:.7em;align-items:flex-start;text-align:left;width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:.5em .85em;cursor:pointer;font-size:1em}
+.stp .k{width:1.45em;height:1.45em;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:.75em;font-weight:600;margin-top:.15em}
+.stp.dn .k{background:var(--okS);color:var(--ok)}
+.stp.dn{font-weight:500}
+.stp.cur{background:var(--c2s);border-color:var(--c2B);cursor:default}
+.stp.cur .k{background:var(--c2);color:#fff}
+.stp .tt{font-weight:600}
+.stp .dd{margin-top:.15em;font-weight:400}
+.ch{display:flex;align-items:center;gap:.75em;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:.5em .85em;cursor:pointer;margin-bottom:.45em;min-height:2.7em;font-weight:500;font-size:1em}
+.ch:hover:not([disabled]){border-color:var(--brand)}
+.ch .lt{width:1.6em;height:1.6em;border-radius:8px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:.75em;font-weight:600;flex:none}
+.ch.ok{border-color:var(--ok);background:var(--okS)}.ch.ok .lt{background:var(--ok);color:#fff}
+.ch.no{border-color:var(--bad);background:var(--badS);opacity:.85}.ch.no .lt{background:var(--bad);color:#fff}
+.ch[disabled]{cursor:default}
+.shake{animation:sh .35s}
+@keyframes sh{20%{transform:translateX(-5px)}50%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
+.inrow{display:flex;flex-wrap:wrap;gap:.6em;align-items:center;margin:.35em 0 .25em}
+.inrow label{display:flex;align-items:center;gap:6px}
+.inrow input{width:4.6em;height:2.6em;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:0 .6em;font-size:max(16px,1em);text-align:center}
+.inrow input.wide{width:auto;flex:1 1 12em;text-align:left;font-family:var(--math);font-size:max(17px,1.15em)}
+.inrow input:focus{outline:3px solid var(--focus);border-color:var(--brand)}
+.inrow input.good{border-color:var(--ok);background:var(--okS)}
+.tiny{font-size:.78em;color:var(--muted);margin:.3em 0 0}
+.fb{border-radius:12px;padding:.65em .85em;margin-top:.7em;font-size:.95em}
+.fb.ok{background:var(--okS);border:1px solid var(--okB)}
+.fb.ok b:first-child{color:var(--ok)}
+.fb.bad{background:var(--badS);border:1px solid var(--badB)}
+.fb.bad b:first-child{color:var(--bad)}
+.fb.hint{background:var(--brandS);border:1px solid var(--brandB)}
+.fb.hint b:first-child{color:var(--brand)}
+.tip{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 .7em}
+.tip span{font-size:.8em;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:.25em .6em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:.4em 0 .2em}
+.chip{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:.3em .75em;cursor:pointer;font-size:.85em;min-height:2.2em}
+.chip:hover{border-color:var(--brand)}
+.phase{display:flex;gap:.6em;align-items:flex-start;margin:.5em 0;padding:.55em .8em;border-radius:12px;border:1px solid var(--line)}
+.phase .k{width:1.45em;height:1.45em;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:.75em;font-weight:600;background:var(--soft);margin-top:.15em}
+.phase.dn{opacity:.85}.phase.dn .k{background:var(--okS);color:var(--ok)}
+.phase.cur{border-color:var(--c2B);background:var(--c2s)}.phase.cur .k{background:var(--c2);color:#fff}
+.phase.wait{opacity:.5}
+.phase .row{display:flex;gap:.5em;flex-wrap:wrap;margin-top:.45em}
+.btn{border-radius:11px;border:1.5px solid var(--line);background:var(--card);padding:0 1.05em;min-height:2.65em;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-size:.92em;white-space:nowrap}
+.btn:hover{border-color:var(--brand)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff;padding:0 1.4em}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.soft{background:var(--brandS);border-color:transparent;color:var(--brand)}
+.btn.ghost{border-color:transparent;background:none;color:var(--muted)}
+.btn.ghost:hover{color:var(--ink);background:var(--soft)}
+.btn.ok{border-color:var(--ok);background:var(--okS)}
+.btn.no{border-color:var(--bad);background:var(--badS)}
+.btn[disabled]{opacity:.45;cursor:default}
+.sum{display:grid;gap:8px;margin:12px 0}
+.sum div{display:flex;align-items:center;gap:12px}
+.sum .nm{width:9em;font-size:.85em}
+.sum .bar2{flex:1;height:10px;border-radius:6px;background:var(--soft);overflow:hidden}
+.sum .bar2 i{display:block;height:100%;background:var(--brand);border-radius:6px}
+.sum .sc{width:3em;text-align:right;font-size:.8em;color:var(--muted)}
+.qbox{position:sticky;top:-14px;z-index:2;background:var(--card);margin:-14px -20px 10px;padding:12px 20px 10px;border-bottom:1px solid var(--line)}
+.qn{font-weight:700;color:var(--brand);font-size:.8em;margin-bottom:.2em}
+.qt{font-size:1.05em;margin-bottom:.5em}
+.qbox .rules{margin:.2em 0 .3em}.qbox .ask{margin:.4em 0 0}
+.helpz{display:flex;flex-wrap:wrap;gap:8px;margin-top:1em}
+.tbl{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:8px 22px;align-items:center;margin:.3em 0 .5em}
+.tbl .h{font-size:.75em;color:var(--muted);font-weight:600}
+.tfp{display:flex;gap:4px}
+.btn.sm{padding:0 .8em;min-height:2.4em}
+.btn.sel{border-color:var(--brand);background:var(--brandS);color:var(--brand)}
+.lastq{margin-top:1em;padding:1em;border-radius:14px;background:var(--brandS);border:2px solid var(--brand);text-align:center;font-weight:500}
+.lastq .btn{margin-top:.6em;font-size:1.05em}
+.done{text-align:center;padding:1em 0 .5em}.done .big{width:3.2em;height:3.2em;margin:0 auto .4em;border-radius:50%;background:var(--ok);color:#fff;font-size:1.8em;display:flex;align-items:center;justify-content:center;font-weight:700}
+.done h2{font-size:1.8em;margin:.1em 0}.done .score{font-size:2.2em;font-weight:700;color:var(--brand);margin:.3em 0 0}
+.keys{font-size:12px;color:var(--muted);text-align:center;padding:6px 0 0;flex:none}
+</style>
+  <section class="pane lp" aria-label="Lesson steps">
+    <div class="bar" id="bar"></div>
+    <div class="tools" id="tools"></div>
+    <div class="body" id="left" aria-live="polite"></div>
+  </section>
+</div>
+<div class="keys">Clicker or keyboard: → / Page Down = next · ← / Page Up = back</div>
+</div>
+
+<script>window.onerror=function(m,u,l){var e=document.getElementById("left");if(e)e.innerHTML="<p style=\"color:#b9450c\"><b>Something went wrong loading the lesson.</b><br>"+String(m).replace(/</g,"&lt;")+" (line "+l+")</p>";};</script>
+<script>
+{
+/* ---------- helpers ---------- */
+var C1='var(--c1)',C2='var(--c2)',GU='var(--tick)',BR='var(--brand)';
+const V6={xmin:-6,xmax:6,ymin:-6,ymax:6,grid:1,step:1,snap:1,xl:'x',yl:'y'};
+const vw=o=>Object.assign({},V6,o);
+const L=(a,b,c,op='=')=>({a,b,c,op});
+const Y=(m,k,op='=')=>({a:-m,b:1,c:k,op});
+const ln=(base,color,extra)=>Object.assign({},base,{color},extra||{});
+const R1=(b,e)=>ln(b,C1,Object.assign({label:'Rule 1',lt:.86},e));
+const R2=(b,e)=>ln(b,C2,Object.assign({label:'Rule 2',lt:.16},e));
+const dim=l=>Object.assign({},l,{alpha:.22,label:null});
+const sh=l=>Object.assign({},l,{shade:true});
+const P=(x,y,o)=>Object.assign({x,y,label:true},o||{});
+const G=(v,lines,o)=>Object.assign({v,lines,pts:[]},o||{});
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const M=s=>'<span class="m">'+s.replace(/(^|[^A-Za-z&;])([a-z])(?![A-Za-z])/g,'$1<i>$2</i>')+'</span>';
+const T=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,(_,g)=>M(g));
+const fmt=n=>{const r=Math.round(n*100)/100;return (r<0?'−':'')+Math.abs(r)};
+const F=v=>{if(Math.abs(v-Math.round(v))<1e-9)return fmt(Math.round(v));for(let q=2;q<=12;q++){const p=v*q;if(Math.abs(p-Math.round(p))<1e-9)return (p<0?'−':'')+Math.abs(Math.round(p))+'/'+q}return fmt(v)};
+const pq=m=>{for(let q=1;q<=12;q++){const p=m*q;if(Math.abs(p-Math.round(p))<1e-9)return [Math.round(p),q]}return null};
+const num=s=>{s=String(s).trim().replace(/[−–]/g,'-').replace(/\s/g,'');if(!s)return NaN;const f=s.match(/^(-?\d*\.?\d+)\/(\d*\.?\d+)$/);return f?f[1]/f[2]:Number(s)};
+const sat=(l,x,y)=>{const f=l.a*x+l.b*y-l.c,e=1e-9;return l.op==='<'?f<-e:l.op==='<='?f<=e:l.op==='>'?f>e:l.op==='>='?f>=-e:Math.abs(f)<e};
+const onL=(l,x,y)=>Math.abs(l.a*x+l.b*y-l.c)<1e-9;
+const CT=(v,x)=>Math.abs(v-1)<1e-12?x:Math.abs(v+1)<1e-12?'−'+x:F(v)+x;
+const SYM={'<':'<','<=':'≤','>':'>','>=':'≥','=':'='};
+const cmp=(op,a,b)=>sat({a:1,b:0,c:b,op},a,0);
+
+/* ---------- parsing typed equations ---------- */
+function lin(e){
+  if(!e)return null;
+  if(e[0]!=='+'&&e[0]!=='-')e='+'+e;
+  const r={x:0,y:0,k:0},re=/([+-])(\(?(\d*\.?\d+)(?:\/(\d*\.?\d+))?\)?)?(\*)?([xy])?/y;let i=0;
+  while(i<e.length){re.lastIndex=i;const m=re.exec(e);if(!m||!m[0].length)return null;
+    if(!m[2]&&!m[6])return null;
+    let v=m[3]?parseFloat(m[3]):1;if(m[4])v/=parseFloat(m[4]);if(m[1]==='-')v=-v;
+    if(m[6])r[m[6]]+=v;else r.k+=v;i=re.lastIndex}
+  return r;
+}
+function parseRule(raw){
+  let s=String(raw).replace(/[−–]/g,'-').replace(/≤/g,'<=').replace(/≥/g,'>=').replace(/½/g,'(1/2)').replace(/\s+/g,'').toLowerCase().replace(/=</g,'<=').replace(/=>/g,'>=');
+  const m=s.match(/^([^<>=]+)(<=|>=|<|>|=)([^<>=]+)$/);if(!m)return null;
+  const A=lin(m[1]),B=lin(m[3]);if(!A||!B)return null;
+  const a=A.x-B.x,b=A.y-B.y,c=B.k-A.k;
+  if(Math.abs(a)<1e-12&&Math.abs(b)<1e-12)return null;
+  let form='std';
+  if(Math.abs(b)<1e-12)form='vx';else if(Math.abs(a)<1e-12)form='hz';else if(m[1]==='y'&&B.y===0)form='si';
+  let d=m[1]+' '+m[2]+' '+m[3];
+  d=d.replace(/([^\s(])([+-])/g,'$1 $2 ').replace(/\(1\/2\)/g,'½').replace(/-/g,'−').replace(/<=/g,'≤').replace(/>=/g,'≥');
+  return {a,b,c,op:m[2],form,disp:d,A,B};
+}
+function subst(d,x0,y0){const w=v=>v<0?'('+F(v)+')':F(v);return d.replace(/([\d)½]?)([xy])/g,(all,pre,vr)=>{const v=vr==='x'?x0:y0;return pre?pre+'('+F(v)+')':w(v)})}
+function evalTxt(r,x0,y0){const Lv=r.A.x*x0+r.A.y*y0+r.A.k,Rv=r.B.x*x0+r.B.y*y0+r.B.k;return {t:'`'+subst(r.disp,x0,y0)+'` → `'+F(Lv)+' '+SYM[r.op]+' '+F(Rv)+'`',ok:cmp(r.op,Lv,Rv)}}
+function keyPts(r){
+  const g=(p,q)=>{p=Math.abs(p);q=Math.abs(q);while(q){[p,q]=[q,p%q]}return p||1};
+  if(r.form==='vx'){const k=r.c/r.a;return [[k,0],[k,2]]}
+  if(r.form==='hz'){const k=r.c/r.b;return [[0,k],[2,k]]}
+  if(r.form==='si'){const m=-r.a/r.b,k=r.c/r.b,f=pq(m);if(Math.abs(m)<1e-12)return [[0,k],[2,k]];return f&&f[1]<=6&&Math.abs(f[0])<=8?[[0,k],[f[1],k+f[0]]]:[[0,k],[1,k+m]]}
+  if(Math.abs(r.c)>1e-12)return [[0,r.c/r.b],[r.c/r.a,0]];
+  let x0=r.b,y0=-r.a;if(Number.isInteger(x0)&&Number.isInteger(y0)){const d=g(x0,y0);x0/=d;y0/=d}if(x0<0){x0=-x0;y0=-y0}return [[0,0],[x0,y0]];
+}
+function sideWord(r){if(Math.abs(r.b)>1e-12){const y0=r.c/r.b;return sat(r,0,y0+1)?'above':'below'}return sat(r,r.c/r.a+1,0)?'to the right of':'to the left of'}
+function genSteps(list){
+  const R=list.map(parseRule);if(!R.length||R.some(r=>!r))return null;
+  const co=[];R.forEach(r=>keyPts(r).forEach(p=>co.push(p[0],p[1])));
+  let X=null;
+  if(R.length===2){const [p,q]=R,det=p.a*q.b-q.a*p.b;if(Math.abs(det)>1e-12){X=[(p.c*q.b-q.c*p.b)/det,(p.a*q.c-q.a*p.c)/det];co.push(X[0],X[1])}}
+  let Mx=6;co.forEach(v=>{if(isFinite(v))Mx=Math.max(Mx,Math.ceil(Math.abs(v))+1)});Mx=Math.min(Mx,20);
+  const v=vw({xmin:-Mx,xmax:Mx,ymin:-Mx,ymax:Mx,grid:Mx>12?2:1,step:Mx>10?2:1});
+  const steps=[],base=[],two=R.length>1;
+  const add=(t,d,lines,pts,cap,extra)=>steps.push({t,d,g:G(v,base.concat(lines),Object.assign({pts:pts||[]},extra||{})),cap});
+  R.forEach((r,i)=>{
+    const col=i?C2:C1,pre=two?'Rule '+(i+1)+' · ':'',ineq=r.op!=='=',strict=r.op==='<'||r.op==='>';
+    const lineE=ln({a:r.a,b:r.b,c:r.c,op:'='},col,{label:two?'Rule '+(i+1):null,lt:i?.16:.86});
+    const lineF=Object.assign({},lineE,{op:r.op});
+    const kp=keyPts(r),dot=(p,lab)=>P(p[0],p[1],{open:1,color:col,label:lab===undefined?true:lab});
+    const bnd=ineq?'boundary line':'line';
+    if(r.form==='si'){
+      const m=-r.a/r.b,k=r.c/r.b,f=pq(m);
+      add(pre+'Read m and b','In `'+r.disp.replace(/[<>≤≥]/,'=')+'`, the slope is `m = '+F(m)+'` and the y-intercept is `b = '+F(k)+'`.',[],[],'m = slope, b = y-intercept');
+      add(pre+'Plot the y-intercept','Start on the y-axis at `(0, '+F(k)+')`.',[],[dot(kp[0])],'b = '+F(k));
+      if(Math.abs(m)<1e-12)add(pre+'Use the slope','A slope of 0 means flat. Move right and stay at `y = '+F(k)+'`.',[],[dot(kp[0]),dot(kp[1])],'Slope 0');
+      else if(f&&f[1]<=6&&Math.abs(f[0])<=8)add(pre+'Use the slope','`m = '+F(m)+' = '+(f[0]<0?'−':'')+Math.abs(f[0])+'/'+f[1]+'`: go '+(f[0]>0?'**up** ':'**down** ')+Math.abs(f[0])+', **right** '+f[1]+'. Land on `('+F(kp[1][0])+', '+F(kp[1][1])+')`.',[],[dot(kp[0],false),dot(kp[1])],'Rise '+F(f[0])+', run '+f[1],{arr:[{x1:0,y1:k,x2:f[1],y2:k,t:'right '+f[1]},{x1:f[1],y1:k,x2:f[1],y2:k+f[0],t:(f[0]>0?'up ':'down ')+Math.abs(f[0])}]});
+      else add(pre+'Use the slope','Move right 1 and change y by `'+F(m)+'`: `('+F(kp[1][0])+', '+F(kp[1][1])+')`.',[],[dot(kp[0],false),dot(kp[1])],'Slope '+F(m));
+    }else if(r.form==='std'){
+      if(Math.abs(r.c)>1e-12){
+        add(pre+'Find the y-intercept','Let `x = 0`: `'+CT(r.b,'y')+' = '+F(r.c)+'` → `y = '+F(r.c/r.b)+'`. Plot `(0, '+F(r.c/r.b)+')`.',[],[dot(kp[0])],'x = 0 gives the y-intercept');
+        add(pre+'Find the x-intercept','Let `y = 0`: `'+CT(r.a,'x')+' = '+F(r.c)+'` → `x = '+F(r.c/r.a)+'`. Plot `('+F(r.c/r.a)+', 0)`.',[],[dot(kp[0]),dot(kp[1])],'y = 0 gives the x-intercept');
+      }else{
+        add(pre+'Find a first point','The number on the right is 0, so the line goes through the origin `(0, 0)`.',[],[dot(kp[0])],'Passes through (0, 0)');
+        add(pre+'Find another point','Let `x = '+F(kp[1][0])+'` and solve for `y`: `y = '+F(kp[1][1])+'`. Plot `('+F(kp[1][0])+', '+F(kp[1][1])+')`.',[],[dot(kp[0]),dot(kp[1])],'Two points make a line');
+      }
+    }else if(r.form==='hz'){
+      const k=r.c/r.b;add(pre+'Horizontal line','There is no `x` term, so every point has `y = '+F(k)+'`. That is a **horizontal** line through `(0, '+F(k)+')`.',[],[dot(kp[0])],'y = '+F(k)+' everywhere');
+    }else{
+      const k=r.c/r.a;add(pre+'Vertical line','There is no `y` term, so every point has `x = '+F(k)+'`. That is a **vertical** line through `('+F(k)+', 0)`.',[],[dot(kp[0])],'x = '+F(k)+' everywhere');
+    }
+    const ptsD=r.form==='hz'||r.form==='vx'?[]:[dot(kp[0],false),dot(kp[1],false)];
+    if(!ineq){
+      const extra=r.form==='std'&&Math.abs(r.c)>1e-12?' (In slope-intercept form: `y = '+CT(-r.a/r.b,'x')+' '+(r.c/r.b<0?'−':'+')+' '+F(Math.abs(r.c/r.b))+'`.)':'';
+      add(pre+'Draw the line','Connect the points with a straight line and extend it across the grid.'+extra,[lineE],ptsD,'The graph of '+r.disp);
+    }else{
+      add(pre+(strict?'Dashed line':'Solid line'),strict?'The symbol is `'+SYM[r.op]+'`, so points on the line are **not** solutions. Draw a **dashed** line.':'The symbol is `'+SYM[r.op]+'` (“or equal to”), so points on the line count. Draw a **solid** line.',[lineF],ptsD,strict?'Dashed = not included':'Solid = included');
+      const tp=[[0,0],[0,1],[1,0]].find(p=>!onL(r,p[0],p[1])),et=evalTxt(r,tp[0],tp[1]);
+      add(pre+'Test a point','Try `('+F(tp[0])+', '+F(tp[1])+')`: '+et.t+'. '+(et.ok?'True ✓':'False ✗'),[lineF],[P(tp[0],tp[1],{label:'test',color:et.ok?'var(--ok)':'var(--bad)'})],'Test point ('+F(tp[0])+', '+F(tp[1])+')');
+      add(pre+'Shade',et.ok?'`('+F(tp[0])+', '+F(tp[1])+')` works, so shade the side that contains it — **'+sideWord(r)+'** the line.':'`('+F(tp[0])+', '+F(tp[1])+')` fails, so shade the **other** side — **'+sideWord(r)+'** the line.',[sh(lineF)],[],'Every shaded point makes '+r.disp+' true');
+    }
+    base.push(ineq?sh(lineF):lineE);
+  });
+  if(two){
+    const [p,q]=R,eq1=p.op==='=',eq2=q.op==='=';
+    const flat=base.map(l=>Object.assign({},l,{shade:false}));
+    if(eq1&&eq2){
+      if(X){const a=evalTxt(p,X[0],X[1]),b=evalTxt(q,X[0],X[1]),xy='('+F(X[0])+', '+F(X[1])+')';
+        steps.push({t:'Find the crossing',d:'The lines cross at `'+xy+'`. That point is on both lines.',g:G(v,base,{pts:[P(X[0],X[1])]}),cap:'Solution: '+xy});
+        steps.push({t:'Check it',d:'Rule 1: '+a.t+' ✓. Rule 2: '+b.t+' ✓. The solution is `'+xy+'`.',g:G(v,base,{pts:[P(X[0],X[1],{label:xy+' ✓'})]}),cap:'It works in both equations.'});
+      }else{const same=Math.abs(p.a*q.c-q.a*p.c)<1e-9&&Math.abs(p.b*q.c-q.b*p.c)<1e-9;
+        steps.push({t:same?'Same line':'Parallel lines',d:same?'Both equations make the **same line**, so every point on it works: **infinitely many** solutions.':'Same slope, different intercepts: the lines are **parallel** and never meet. **No solution.**',g:G(v,base),cap:same?'Infinitely many solutions':'No solution'})}
+    }else if(!eq1&&!eq2){
+      const rect=[[v.xmin,v.ymin],[v.xmax,v.ymin],[v.xmax,v.ymax],[v.xmin,v.ymax]];
+      const poly=clip(clip(rect,p),q);
+      if(poly.length<3)steps.push({t:'Look for the overlap',d:'The two shadings never overlap, so the system has **no solution**.',g:G(v,base),cap:'No overlap'});
+      else{steps.push({t:'Find the overlap',d:'The solutions are where the two shadings **overlap**. Every point there makes both rules true.',g:G(v,flat,{over:1}),cap:'Overlap = solution region'});
+        if(X){const inc=sat(p,X[0],X[1])&&sat(q,X[0],X[1]),xy='('+F(X[0])+', '+F(X[1])+')';
+          steps.push({t:'Check the corner',d:'The lines cross at `'+xy+'`. '+(inc?'Both lines are solid there, so the corner **is** included (closed dot).':'It sits on a dashed line, so it is **not** included (open circle).'),g:G(v,flat,{over:1,pts:[P(X[0],X[1],{open:inc?0:1})]}),cap:inc?'Closed dot: included':'Open circle: not included'})}
+        let cp=null;for(let r=0;r<=Mx&&!cp;r++)for(let yy=-r;yy<=r&&!cp;yy++)for(let xx=-r;xx<=r&&!cp;xx++)if(Math.max(Math.abs(xx),Math.abs(yy))===r&&sat(p,xx,yy)&&sat(q,xx,yy))cp=[xx,yy];
+        if(cp){const a=evalTxt(p,cp[0],cp[1]),b=evalTxt(q,cp[0],cp[1]),xy='('+F(cp[0])+', '+F(cp[1])+')';steps.push({t:'Check a solution',d:'Pick a point in the overlap, like `'+xy+'`. Rule 1: '+a.t+' ✓. Rule 2: '+b.t+' ✓. It makes **both** rules true, so it **is** a solution.',g:G(v,flat,{over:1,pts:[P(cp[0],cp[1],{label:xy+' ✓',color:'var(--ok)'})]}),cap:'Plug in to check: both rules true'})}}
+    }else{
+      steps.push({t:'Put them together',d:'The solutions are the points on the '+(eq1?'Rule 1':'Rule 2')+' line that sit inside the '+(eq1?'Rule 2':'Rule 1')+' shading.',g:G(v,base),cap:'Line ∩ shading'});
+    }
+  }
+  return {rules:R.map((r,i)=>({t:r.disp,c:i?C2:C1})),steps};
+}
+
+/* ---------- content ---------- */
+const rr=(...xs)=>xs.map((t,i)=>({t,c:i?C2:C1}));
+const lineOf=r=>({a:r.a,b:r.b,c:r.c,op:r.op});
+const pair=p=>'('+F(p[0])+', '+F(p[1])+')';
+const dAns=(p,a)=>((p.op==='<'||p.op==='>')?'**Dashed**':'**Solid**')+' line through `'+pair(a[0])+'` and `'+pair(a[1])+'`, shaded **'+sideWord(p)+'** the line.';
+
+// Part C system (same layout as the test, new numbers)
+const PC=vw({xmin:-8,xmax:8,ymin:-8,ymax:8,grid:1,step:2});
+const c1=parseRule('y > x - 1'),c2=parseRule('x + y <= 5'),cl1=R1(lineOf(c1)),cl2=R2(lineOf(c2));
+const ABC=[[1,3,'A'],[2,1,'B'],[0,6,'C']];
+const abcPts=ABC.map(p=>P(p[0],p[1],{label:p[2]+' '+pair(p),open:p[2]==='B'?1:0}));
+const tblHints=['For each point, put its `x` and `y` into the rule. If the comparison is true, mark ✓.'].concat(ABC.map(p=>{
+  const a=evalTxt(c1,p[0],p[1]),b=evalTxt(c2,p[0],p[1]);
+  return '**'+p[2]+' '+pair(p)+'**: Rule 1 '+a.t+' '+(a.ok?'✓':'✗')+'. Rule 2 '+b.t+' '+(b.ok?'✓':'✗')+'. '+(a.ok&&b.ok?'Both true → **Yes**.':'Not both true → **No**.')}));
+// Part B word problem
+const VQ6=vw({xmin:0,xmax:28,ymin:0,ymax:28,grid:2,step:4});
+const q6l=[R1(L(1,1,20),{label:'items',lt:.85}),R2(L(3,2,52),{label:'money',lt:.2})];
+const Q6='At a bake sale, muffins cost **$3** and cookies cost **$2**. A total of **20** items were sold for **$52**. How many of each were sold?';
+const NL=o=>({nl:o||{}});
+
+const TOPICS=[
+{name:'Part A · Multiple choice',screens:[
+ {type:'mc',qn:'Question 1',q:'Which graph represents `y ≥ 3x − 1`?',
+  choices:[{t:'Solid line; shade above',ok:1},{t:'Solid line; shade below',why:'`y ≥` means y-values **greater** than the line: shade above.'},{t:'Dashed line; shade above',why:'`≥` has “or equal to”, so the line is included: **solid**.'},{t:'Dashed line; shade below',why:'`≥` → solid, and `y ≥` → above.'}],
+  hs:['Line: `<` or `>` → dashed. `≤` or `≥` → solid.','Shading (when solved for `y`): `>` or `≥` → above. `<` or `≤` → below.'],
+  answer:'`≥` → **solid**, and `y ≥` → shade **above**.',g:G(V6,[]),gd:G(V6,[sh(ln(Y(3,-1,'>='),C1))]),cap:'y ≥ 3x − 1'},
+ {type:'mc',qn:'Question 2',q:'Which inequality is equivalent to `−3x > 12`?',
+  choices:[{t:'`x < −4`',ok:1},{t:'`x > −4`',why:'Dividing by a **negative** number flips the sign: `>` becomes `<`.'},{t:'`x < 4`',why:'`12 ÷ (−3) = −4`, not 4.'},{t:'`x > 4`',why:'`12 ÷ (−3) = −4`, and the sign flips.'}],
+  hs:['Divide both sides by `−3`.','Dividing (or multiplying) by a **negative** flips the sign.','`12 ÷ (−3) = −4`, and `>` flips to `<`.'],
+  answer:'Divide by `−3` and flip the sign: `x < −4`.',g:NL(),gd:NL({val:-4,op:'<',lab:'x < −4'}),cap:'Number line'}
+]},
+{name:'Part B · Systems of equations',screens:[
+ {type:'num',qn:'Question 3',q:'Solve the system using elimination or substitution.',rules:rr('3x + y = 10','x − y = 2'),fields:[['x',3],['y',1]],
+  hs:['The y-terms are `+y` and `−y`. **Add** the equations to cancel `y`.','`4x = 12` → `x = 3`.','Put `x = 3` into `x − y = 2`: `y = 1`.'],
+  answer:'Add: `4x = 12` → `x = 3`. Then `3 − y = 2` → `y = 1`. Solution `(3, 1)`.',
+  g:G(V6,[R1(L(3,1,10)),R2(L(1,-1,2))]),gd:G(V6,[R1(L(3,1,10)),R2(L(1,-1,2))],{pts:[P(3,1,{label:'(3, 1) ✓'})]}),cap:'The solution is where the lines cross.'},
+ {type:'sys',qn:'Question 4 · Write the system',q:Q6,prompt:'Let `x` = muffins sold and `y` = cookies sold. Write a system of two equations.',targets:['x + y = 20','3x + 2y = 52'],
+  hs:['One equation counts **items**: `x + y = 20`.','The other counts **money**: price × number for each. `3x + 2y = 52`.'],
+  answer:'`x + y = 20` and `3x + 2y = 52`.',g:G(VQ6,[]),gd:G(VQ6,q6l),cap:'x = muffins, y = cookies'},
+ {type:'num',qn:'Question 4 · Solve',q:Q6,rules:rr('x + y = 20','3x + 2y = 52'),prompt:'Solve. How many muffins (`x`) and cookies (`y`) were sold?',fields:[['x',12],['y',8]],
+  hs:['Multiply `x + y = 20` by 2: `2x + 2y = 40`.','Subtract it from `3x + 2y = 52`: `x = 12`.','`12 + y = 20` → `y = 8`.'],
+  answer:'`x = 12`, `y = 8`: **12 muffins and 8 cookies** were sold. Check: `36 + 16 = 52` ✓.',
+  g:G(VQ6,q6l),gd:G(VQ6,q6l,{pts:[P(12,8,{label:'12 muffins, 8 cookies'})]}),cap:'The solution is where the lines cross.'}
+]},
+{name:'Part C · Systems of inequalities',screens:[
+ {type:'table',qn:'Question 5',q:'Test each point in **both** inequalities. Is it a solution?',rules:rr(c1.disp,c2.disp),pts:ABC,prs:[c1,c2],hs:tblHints,
+  answer:'A → **Yes**. B: `1 > 1` is false (on the dashed line) → **No**. C: `6 ≤ 5` is false → **No**.',
+  g:G(PC,[cl1,cl2],{pts:abcPts}),gd:G(PC,[cl1,cl2],{over:1,pts:abcPts}),cap:'Points A, B and C'},
+ {type:'drawIn',qn:'Question 6',q:'Rule 1 is already graphed. Graph **Rule 2** and shade. The solutions are where the shadings overlap.',eq:'x + y <= 5',rules:rr(c1.disp,c2.disp),ans:[[0,5],[5,0]],g:G(PC,[sh(cl1)]),
+  gd:G(PC,[cl1,cl2],{over:1,pts:abcPts}),
+  hs:['Intercepts: `x = 0` → `y = 5`; `y = 0` → `x = 5`. Tap those two points.','`≤` has “or equal to” → **solid** line.','Test `(0, 0)`: `0 + 0 ≤ 5` is true, so shade toward `(0, 0)`.'],
+  answer:dAns(c2,[[0,5],[5,0]])+' The **overlap** is the solution region — only A is inside it.'}
+]}
+];
+TOPICS.forEach(tp=>tp.screens.forEach(sc=>{
+  if(sc.eq){const r=parseRule(sc.eq);sc.target={a:r.a,b:r.b,c:r.c,op:r.op};sc.pr=r;sc.g=sc.g||G(V6,[]);sc.cap=sc.cap||'Graph the boundary, then shade.'}
+  if(sc.targets)sc.tp=sc.targets.map(parseRule);
+}));
+
+/* ---------- state ---------- */
+const KEY='sysreview-v5';
+let S={t:0,s:0,st:{},fin:false};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+const H=window.claude&&window.claude.hot;
+if(H&&H.data&&H.data.st)S=H.data;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+if(H&&H.snapshot)H.snapshot(()=>S);
+const ss=(t,s)=>{if(t===undefined){t=S.t;s=S.s}const k=t+'-'+s;return S.st[k]||(S.st[k]={rev:0,done:0,pk:[],hint:0,shown:0,vals:{},u:null,first:null,fb:null,dp:[],ph:0,tf:{},yn:null,tut:0,trev:0})};
+const scr=()=>TOPICS[S.t].screens[S.s];
+let pref={fs:17,swap:0};
+try{pref=Object.assign(pref,JSON.parse(localStorage.getItem('sysreview-pref')||'{}'))}catch(e){}
+const applyPref=()=>{document.documentElement.style.setProperty('--fs',pref.fs+'px');document.body.classList.toggle('swap',!!pref.swap);try{localStorage.setItem('sysreview-pref',JSON.stringify(pref))}catch(e){}};
+
+/* ---------- graph ---------- */
+const SZ=440,PD=30;
+function seg(l,v){
+  const p=[],e=1e-9;
+  if(Math.abs(l.b)>e)for(const x of[v.xmin,v.xmax]){const y=(l.c-l.a*x)/l.b;if(y>=v.ymin-e&&y<=v.ymax+e)p.push([x,y])}
+  if(Math.abs(l.a)>e)for(const y of[v.ymin,v.ymax]){const x=(l.c-l.b*y)/l.a;if(x>=v.xmin-e&&x<=v.xmax+e)p.push([x,y])}
+  let best=null,d=-1;
+  for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++){const q=(p[i][0]-p[j][0])*(p[i][0]-p[j][0])+(p[i][1]-p[j][1])*(p[i][1]-p[j][1]);if(q>d){d=q;best=[p[i],p[j]]}}
+  if(best&&(best[0][0]>best[1][0]||(best[0][0]===best[1][0]&&best[0][1]>best[1][1])))best.reverse();
+  return d>1e-12?best:null;
+}
+function clip(poly,l){
+  const s=l.op[0]==='<'?1:-1,f=p=>s*(l.a*p[0]+l.b*p[1]-l.c),out=[];
+  for(let i=0;i<poly.length;i++){const A=poly[i],B=poly[(i+1)%poly.length],fa=f(A),fb=f(B);
+    if(fa<=0)out.push(A);
+    if((fa<0&&fb>0)||(fa>0&&fb<0)){const t=fa/(fa-fb);out.push([A[0]+t*(B[0]-A[0]),A[1]+t*(B[1]-A[1])])}}
+  return out;
+}
+const RM=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const lk=l=>[l.a,l.b,l.c,l.op,l.color,l.guide?1:0].join('|');
+const pkey=p=>[p.x,p.y,p.color||'',p.open?1:0].join('|');
+function svg(g,user,prev){
+  const an=!!prev&&!RM;
+  const pl={},ps={},pp={};
+  if(prev){prev.lines.forEach(l=>{pl[lk(l)]=1;if(l.shade)ps[lk(l)]=1});prev.pts.forEach(p=>pp[pkey(p)]=1)}
+  const A=(at,f,t,d,b)=>`<animate attributeName="${at}" from="${f}" to="${t}" dur="${d}s" begin="${b}s" fill="freeze"/>`;
+  const fade=(inner,b)=>an?`<g opacity="0">${A('opacity',0,1,.4,b)}${inner}</g>`:inner;
+  const v=g.v,gx=v.gx||v.grid,gy=v.gy||v.grid,sx=v.sx||v.step,sy=v.sy||v.step,w=SZ-2*PD;
+  const X=x=>PD+(x-v.xmin)/(v.xmax-v.xmin)*w,Yp=y=>PD+(v.ymax-y)/(v.ymax-v.ymin)*w;
+  const pth=poly=>poly.length>2?'M'+poly.map(p=>X(p[0]).toFixed(1)+' '+Yp(p[1]).toFixed(1)).join('L')+'Z':'';
+  const arr=g.arr||[];
+  const newLine=an&&g.lines.some(l=>!pl[lk(l)]);
+  let o='<defs><pattern id="hx" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="var(--brand)" stroke-width="1.6" opacity=".45"/></pattern></defs>';
+  for(let n=Math.ceil(v.xmin/gx);n<=Math.floor(v.xmax/gx);n++){const x=X(n*gx);o+=`<line class="g" x1="${x}" y1="${PD}" x2="${x}" y2="${PD+w}"/>`}
+  for(let n=Math.ceil(v.ymin/gy);n<=Math.floor(v.ymax/gy);n++){const y=Yp(n*gy);o+=`<line class="g" x1="${PD}" y1="${y}" x2="${PD+w}" y2="${y}"/>`}
+  const rect=[[v.xmin,v.ymin],[v.xmax,v.ymin],[v.xmax,v.ymax],[v.xmin,v.ymax]];
+  for(const l of g.lines)if(l.shade&&l.op!=='='){
+    const nw=an&&!ps[lk(l)];
+    o+=nw?`<path d="${pth(clip(rect,l))}" fill="${l.color}" opacity="0">${A('opacity',0,.15,.9,newLine?1:.1)}</path>`:`<path d="${pth(clip(rect,l))}" fill="${l.color}" opacity=".15"/>`}
+  if(g.over){let poly=rect;for(const l of g.lines)if(l.op!=='='&&!l.guide)poly=clip(poly,l);
+    const nw=an&&!(prev&&prev.over),d=pth(poly);
+    o+=nw?`<g opacity="0">${A('opacity',0,1,.9,.1)}<path d="${d}" fill="var(--brand)" opacity=".16"/><path d="${d}" fill="url(#hx)"/></g>`:`<path d="${d}" fill="var(--brand)" opacity=".16"/><path d="${d}" fill="url(#hx)"/>`}
+  const ox=X(Math.min(Math.max(0,v.xmin),v.xmax)),oy=Yp(Math.min(Math.max(0,v.ymin),v.ymax));
+  o+=`<line class="ax" x1="${PD-6}" y1="${oy}" x2="${PD+w+8}" y2="${oy}"/><path d="M${PD+w+12} ${oy}l-8 -4v8z" fill="var(--axis)"/>`;
+  o+=`<line class="ax" x1="${ox}" y1="${PD+w+6}" x2="${ox}" y2="${PD-8}"/><path d="M${ox} ${PD-12}l-4 8h8z" fill="var(--axis)"/>`;
+  o+=`<text class="al" x="${PD+w+6}" y="${oy-8}">${esc(v.xl)}</text><text class="al" x="${ox+8}" y="${PD-4}">${esc(v.yl)}</text>`;
+  for(let n=Math.ceil(v.xmin/sx);n<=Math.floor(v.xmax/sx);n++){const k=n*sx;if(k===0)continue;o+=`<text class="tk" x="${X(k)}" y="${oy+14}" text-anchor="middle">${fmt(k)}</text>`}
+  for(let n=Math.ceil(v.ymin/sy);n<=Math.floor(v.ymax/sy);n++){const k=n*sy;if(k===0)continue;o+=`<text class="tk" x="${ox-6}" y="${Yp(k)+3.5}" text-anchor="end">${fmt(k)}</text>`}
+  o+=`<text class="tk" x="${ox-5}" y="${oy+13}" text-anchor="end">0</text>`;
+  const pill=(x,y,txt,col)=>{const wd=txt.length*6.3+14;x=Math.min(Math.max(x,PD+wd/2+2),PD+w-wd/2-2);y=Math.min(Math.max(y,PD+12),PD+w-12);
+    return `<rect x="${x-wd/2}" y="${y-10}" width="${wd}" height="20" rx="6" fill="var(--card)" stroke="${col}" stroke-width="1.4"/><text class="pl" x="${x}" y="${y+4}" text-anchor="middle" fill="${col}">${esc(txt)}</text>`};
+  let labels='';
+  for(const l of g.lines){const s=seg(l,v);if(!s)continue;
+    const dash=(l.op==='<'||l.op==='>')?' stroke-dasharray="9 7"':l.guide?' stroke-dasharray="4 5"':'';
+    const sw=l.w||(l.guide?1.6:3),x1=X(s[0][0]),y1=Yp(s[0][1]),x2=X(s[1][0]),y2=Yp(s[1][1]),nw=an&&!pl[lk(l)];
+    o+=nw?`<line x1="${x1}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="${l.color}" stroke-width="${sw}" stroke-linecap="round"${dash} opacity="${l.alpha||1}">${A('x2',x1,x2,.9,.1)}${A('y2',y1,y2,.9,.1)}</line>`
+       :`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${l.color}" stroke-width="${sw}" stroke-linecap="round"${dash} opacity="${l.alpha||1}"/>`;
+    if(l.label){const t=l.lt==null ? 0.82 : l.lt,px=X(s[0][0]+t*(s[1][0]-s[0][0])),py=Yp(s[0][1]+t*(s[1][1]-s[0][1]));labels+=nw?fade(pill(px,py,l.label,l.color),.9):pill(px,py,l.label,l.color)}}
+  o+=labels;
+  arr.forEach((a,i)=>{const b=.2+i*.8,x1=X(a.x1),y1=Yp(a.y1),x2=X(a.x2),y2=Yp(a.y2),col=a.col||'var(--brand)';
+    o+=an?`<line x1="${x1}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="${col}" stroke-width="3.2" stroke-linecap="round">${A('x2',x1,x2,.6,b)}${A('y2',y1,y2,.6,b)}</line>`:`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/>`;
+    const dx=Math.sign(x2-x1),dy=Math.sign(y2-y1),hd=`<path d="M${x2} ${y2}l${-dx*8-dy*5} ${-dy*8-dx*5}M${x2} ${y2}l${-dx*8+dy*5} ${-dy*8+dx*5}" stroke="${col}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    const lx=(x1+x2)/2+(dy?(a.t.length*3.2+14):0),ly=(y1+y2)/2+(dx?18:0);
+    o+=fade(hd+pill(lx,ly,a.t,col),b+.6)});
+  const pb=arr.length?.2+arr.length*.8:(newLine?.9:.15);
+  for(const p of g.pts){const col=p.color||'var(--axis)',cx=X(p.x),cy=Yp(p.y),nw=an&&!pp[pkey(p)],R=p.open?6:6.5;
+    const st=p.open?`fill="var(--card)" stroke="${col}" stroke-width="2.4"`:`fill="${col}"`;
+    o+=nw?`<circle cx="${cx}" cy="${cy}" r="0" ${st}>${A('r',0,R,.35,pb)}</circle>`:`<circle cx="${cx}" cy="${cy}" r="${R}" ${st}/>`;
+    if(nw&&!p.open)o+=`<circle cx="${cx}" cy="${cy}" r="6" fill="none" stroke="${col}" stroke-width="2" opacity="0">${A('r',6,22,.9,pb)}${A('opacity',.8,0,.9,pb)}</circle>`;
+    if(p.label){const txt=p.label===true?`(${F(p.x)}, ${F(p.y)})`:p.label,pl2=pill(cx+(cx>PD+w*.7?-txt.length*3.4-14:txt.length*3.4+14),cy-16,txt,col);o+=nw?fade(pl2,pb+.2):pl2}}
+  if(user){const cx=X(user[0]),cy=Yp(user[1]);o+=`<circle cx="${cx}" cy="${cy}" r="11" fill="var(--brand)" opacity=".18"/><circle cx="${cx}" cy="${cy}" r="6.5" fill="var(--brand)"/>`+pill(cx+(cx>PD+w*.7?-40:40),cy-18,`(${fmt(user[0])}, ${fmt(user[1])})`,'var(--brand)')}
+  return o;
+}
+
+/* ---------- rendering ---------- */
+const $=id=>document.getElementById(id);
+const isDone=(i,j)=>{const sc=TOPICS[i].screens[j],z=S.st[i+'-'+j]||{};return sc.type==='ex'?z.rev>=sc.steps.length-1:!!z.done};
+function renderTopics(){
+  $('topics').innerHTML=TOPICS.map((tp,i)=>{const done=tp.screens.every((sc,j)=>isDone(i,j)),on=i===S.t&&!S.fin;
+    return (i?'<span class="conn"></span>':'')+`<button class="tp${on?' on':''}${done?' done':''}" data-t="${i}"><span class="n">${done&&!on?'✓':i+1}</span>${esc(tp.name)}</button>`}).join('');
+  const on=document.querySelector('.tp.on');if(on&&on.scrollIntoView)try{on.scrollIntoView({block:'nearest',inline:'nearest'})}catch(e){}
+}
+const rulesHTML=sc=>!sc.rules||!sc.rules.length?'':'<div class="rules">'+sc.rules.map((r,i)=>`<div class="rule" style="--c:${r.c};--cs:${r.c===C2?'var(--c2s)':'var(--c1s)'}"><b>${esc(r.n||'Rule '+(i+1))}</b>${M(esc(r.t))}</div>`).join('')+'</div>';
+const dots=()=>TOPICS[S.t].screens.length>12?`<span class="cnt">${S.s+1} / ${TOPICS[S.t].screens.length}</span>`:'<span class="dots">'+TOPICS[S.t].screens.map((x,j)=>`<i class="${j===S.s?'c':isDone(S.t,j)?'d':''}"></i>`).join('')+'</span>';
+function through(p){const a=p[1][1]-p[0][1],b=p[0][0]-p[1][0];return {a,b,c:a*p[0][0]+b*p[0][1],op:'='}}
+
+/* animation + autoplay */
+let animPrev=null,playing=false,ptimer=null;
+const blank=g=>G(g.v,[]);
+const tutSteps=sc=>sc._tut||(sc._tut=genSteps([sc.eq]).steps);
+function stepsNow(){const sc=scr(),z=ss();if(sc.type==='ex')return {st:sc.steps,k:'rev'};if(z.tut)return {st:tutSteps(sc),k:'trev'};return null}
+function stopPlay(){playing=false;clearTimeout(ptimer)}
+function schedule(){clearTimeout(ptimer);if(!playing)return;
+  ptimer=setTimeout(()=>{const n=stepsNow(),z=ss();if(!n){playing=false;return}
+    if(z[n.k]<n.st.length-1){animPrev=n.st[z[n.k]].g;z[n.k]++;render();scrollCur();schedule()}else{playing=false;render()}},3800)}
+function togglePlay(){const n=stepsNow(),z=ss();if(!n)return;
+  if(playing){stopPlay();return render()}
+  if(z[n.k]>=n.st.length-1){z[n.k]=0;animPrev=blank(n.st[0].g)}
+  playing=true;render();schedule()}
+function replay(){const n=stepsNow(),z=ss();if(!n)return;z[n.k]=0;animPrev=blank(n.st[0].g);playing=true;render();schedule()}
+const PLAY='<svg width="14" height="14" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>',PAUSE='<svg width="14" height="14" viewBox="0 0 16 16"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>';
+const playTools=()=>`<button class="btn soft" id="playBtn">${playing?PAUSE+'Pause':PLAY+'Play'}</button><button class="btn ghost" id="replayBtn">↺ Replay</button>`;
+
+function curGraph(){
+  const sc=scr(),z=ss();
+  if(sc.type==='ex'){const st=sc.steps[Math.min(z.rev,sc.steps.length-1)];return [st.g,st.cap]}
+  if(z.tut){const ts=tutSteps(sc),st=ts[Math.min(z.trev||0,ts.length-1)];return [st.g,st.cap]}
+  if(sc.type==='draw'||sc.type==='drawIn'){
+    const g=Object.assign({},sc.g,{lines:sc.g.lines.slice(),pts:sc.g.pts.slice()});
+    if(z.done&&sc.gd)return [sc.gd,'The overlap is the solution region.'];
+    if(z.done){const t=ln(sc.target,BR);g.lines.push(sc.type==='drawIn'?sh(t):t);(z.dp.length===2?z.dp:sc.ans).forEach(p=>g.pts.push(P(p[0],p[1],{color:BR})));return [g,sc.type==='drawIn'?'Every shaded point is a solution.':'The graph of '+sc.pr.disp]}
+    z.dp.forEach(p=>g.pts.push(P(p[0],p[1],{color:BR})));
+    if(z.dp.length===2&&(z.dp[0][0]!==z.dp[1][0]||z.dp[0][1]!==z.dp[1][1])){const u=through(z.dp);u.op=(z.ph>=2&&z.sty==='dashed')?'<':'=';g.lines.push(ln(u,BR))}
+    if(z.sp)g.pts.push(P(z.sp[0],z.sp[1],{label:'test',color:'var(--bad)'}));
+    return [g,sc.type==='draw'||z.ph===0?'Tap the grid to place points. Tap a point again to remove it.':z.ph===1?'Choose the line style.':'Tap a point on the side to shade.'];
+  }
+  return [(z.done&&sc.gd)?sc.gd:sc.g,sc.cap];
+}
+function drawGraph(){
+  const [g,cap]=curGraph(),sc=scr(),z=ss(),prev=animPrev;animPrev=null;
+  const click=!z.tut&&((sc.type==='pt'&&!z.done)||(sc.type==='draw'&&!z.done)||(sc.type==='drawIn'&&!z.done&&z.ph!==1));
+  let user=sc.type==='pt'&&!z.tut?z.u:null;
+  if(sc.type==='pt'&&z.done&&!user&&z.shown)user=sc.ans||sc.sample;
+  $('graph').innerHTML=g.nl?`<svg class="plane" id="pl" viewBox="0 0 440 200" role="img" aria-label="${esc(cap)}">${nlSvg(g.nl)}</svg>`:`<svg class="plane${click?' clk':''}" id="pl" viewBox="0 0 ${SZ} ${SZ}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(cap)}">${svg(g,user,prev)}</svg>`;
+  $('cap').textContent=cap;
+  if(click)$('pl').addEventListener('click',ev=>{
+    const el=$('pl'),pt=el.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const q=pt.matrixTransform(el.getScreenCTM().inverse());
+    const v=g.v,w=SZ-2*PD,sn=v.snap||1;
+    let x=v.xmin+(q.x-PD)/w*(v.xmax-v.xmin),y=v.ymax-(q.y-PD)/w*(v.ymax-v.ymin);
+    x=Math.round(x/sn)*sn;y=Math.round(y/sn)*sn;if(x===0)x=0;if(y===0)y=0;
+    if(x<v.xmin||x>v.xmax||y<v.ymin||y>v.ymax)return;
+    gridTap(x,y);
+  });
+}
+function gridTap(x,y){
+  const sc=scr(),z=ss();
+  if(sc.type==='pt'){z.u=[x,y];z.vals={x:fmt(x),y:fmt(y)};z.fb=null;return render()}
+  if(z.ph===0){
+    const i=z.dp.findIndex(p=>p[0]===x&&p[1]===y);
+    if(i>=0)z.dp.splice(i,1);else{if(z.dp.length>=2)z.dp.shift();z.dp.push([x,y])}
+    z.fb=null;return render();
+  }
+  if(sc.type==='drawIn'&&z.ph===2){
+    if(onL(sc.target,x,y)){z.fb={k:'bad',h:'<b>That point is on the line.</b> Tap a point clearly on one side.'};return render()}
+    const et=evalTxt(sc.pr,x,y);
+    if(et.ok){z.done=1;z.ph=3;z.sp=null;z.fb={k:'ok',h:'<b>Test ('+fmt(x)+', '+fmt(y)+'):</b> '+T(et.t)+' True ✓ — shade that side.'};if(z.first===null)z.first=true}
+    else{z.first=false;z.sp=[x,y];z.fb={k:'bad',h:'<b>Test ('+fmt(x)+', '+fmt(y)+'):</b> '+T(et.t)+' False ✗. That side is not the solution — tap the other side.'}}
+    render();
+  }
+}
+function checkLine(){
+  const sc=scr(),z=ss(),t=Object.assign({},sc.target,{op:'='});
+  if(z.dp.length<2){z.fb={k:'bad',h:'<b>Almost.</b> Tap two points on the grid first.'};return render()}
+  if(z.dp[0][0]===z.dp[1][0]&&z.dp[0][1]===z.dp[1][1]){z.fb={k:'bad',h:'<b>Almost.</b> Pick two different points.'};return render()}
+  const bad=z.dp.filter(p=>!onL(t,p[0],p[1]));
+  if(!bad.length){z.fb=null;if(sc.type==='draw'){z.done=1;if(z.first===null)z.first=true}else{z.ph=1;z.fb={k:'ok',h:'<b>Line is right!</b> Now choose solid or dashed.'}}return render()}
+  z.first=false;const p=bad[0];
+  const why=Math.abs(t.b)>1e-12?'When `x = '+fmt(p[0])+'`, the line has `y = '+F((t.c-t.a*p[0])/t.b)+'`.':'Every point on this line has `x = '+F(t.c/t.a)+'`.';
+  z.fb={k:'bad',h:'<b>Not quite.</b> '+T('`('+fmt(p[0])+', '+fmt(p[1])+')` is not on the line. '+why)+' Tap it to remove it, then try again. Stuck? Press <b>Show me how</b>.'};
+  render();
+}
+function nextLabel(){const sc=scr(),z=ss();
+  if(S.fin)return 'Results';
+  if(z.tut)return (z.trev||0)<tutSteps(sc).length-1?'Next step':'My turn';
+  if(sc.type==='ex'&&z.rev<sc.steps.length-1)return 'Next step';
+  if(S.s<TOPICS[S.t].screens.length-1)return 'Next';return S.t<TOPICS.length-1?'Next topic':'Finish ✓'}
+const ARW='<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3l5 5-5 5"/></svg>';
+const ARB='<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3L5 8l5 5"/></svg>';
+const BULB='<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 13h4M6.5 15h3M8 1.5a4.5 4.5 0 0 0-2.6 8.2c.4.3.6.8.6 1.3h4c0-.5.2-1 .6-1.3A4.5 4.5 0 0 0 8 1.5z"/></svg>';
+function stepList(steps,rev){
+  return '<div class="slist">'+steps.slice(0,rev+1).map((st,i)=>i<rev
+    ?`<button class="stp dn" data-rew="${i}"><span class="k">✓</span><span>${esc(st.t)}</span></button>`
+    :`<div class="stp cur"><span class="k">${i+1}</span><span><span class="tt">${esc(st.t)}</span><div class="dd">${T(st.d)}</div></span></div>`).join('')+'</div>';
+}
+function hintsHTML(sc,z){
+  if(z.hint&&sc.hs)return `<div class="fb hint"><b>Hints:</b><ol style="margin:.3em 0 0;padding-left:1.3em">${sc.hs.slice(0,z.hint).map(x=>`<li>${T(x)}</li>`).join('')}</ol></div>`;
+  if(z.hint){const ht=sc.hints?sc.hints[Math.min(z.ph,sc.hints.length-1)]:sc.hint;return `<div class="fb hint"><b>Hint:</b> ${T(ht)}</div>`}
+  return '';
+}
+const hintBtn=(sc,z)=>`<button class="btn soft" id="hintBtn">${BULB}${sc.hs?(z.hint>=sc.hs.length?'All hints shown':z.hint?'Next hint ('+(z.hint+1)+' of '+sc.hs.length+')':'Hint (1 of '+sc.hs.length+')'):'Hint'}</button>`;
+function testVals(r,p){return [r.A.x*p[0]+r.A.y*p[1]+r.A.k,r.B.x*p[0]+r.B.y*p[1]+r.B.k]}
+function render(){
+  renderTopics();
+  if(S.fin)return renderSummary();
+  const sc=scr(),z=ss();
+  const first=S.t===0&&S.s===0;
+  $('bar').innerHTML=`<div class="lab">${esc(z.tut?'Show me how':sc.qn)} ${z.tut?'':dots()}</div><button class="btn" id="backBtn"${first&&!z.tut?' disabled':''}>${ARB}Back</button><button class="btn pri" id="nextBtn">${nextLabel()}${ARW}</button>`;
+  if(z.tut){
+    const ts=tutSteps(sc);
+    $('left').innerHTML=`<div class="qbox"><div class="qn">${esc(sc.qn)}</div>${T(sc.q)}</div><h2>How to graph ${M(esc(sc.pr.disp))}</h2>`+stepList(ts,z.trev||0);
+    $('tools').innerHTML=playTools()+'<button class="btn ghost" id="myTurn">My turn →</button>';
+    drawGraph();bind();save();return;
+  }
+  const rulesNow=sc.type==='sys'?(z.done?{rules:rr(sc.targets[0],sc.targets[1])}:{}):sc;
+  let h=`<div class="qbox"><div class="qn">${esc(sc.qn)}</div><div class="qt">${T(sc.q)}</div>${rulesHTML(rulesNow)}${sc.prompt?`<p class="ask">${T(sc.prompt)}</p>`:''}</div>`;
+  if(sc.type==='mc'){
+    h+=sc.choices.map((c,i)=>{const picked=z.pk.indexOf(i)>=0,ok=c.ok&&z.done;
+      return `<button class="ch${ok?' ok':picked?' no':''}" data-c="${i}"${z.done||picked?' disabled':''}><span class="lt">${'ABCD'[i]}</span><span>${T(c.t)}</span></button>`}).join('');
+  }else if(sc.type==='num'||sc.type==='pt'){
+    const flds=sc.type==='num'?sc.fields:[['x'],['y']];
+    h+='<div class="inrow">'+flds.map(f=>`<label>${f[2]?T(f[2]):M(f[0])} =<input id="in-${S.t}-${S.s}-${f[0]}" data-f="${f[0]}" inputmode="decimal" autocomplete="off" value="${esc(z.vals[f[0]]||'')}"${z.done?' disabled class="good"':''} aria-label="${f[0]} value"></label>`).join('')+
+      (z.done?'':`<button class="btn soft" id="chkBtn">Check</button>`)+'</div>';
+  }else if(sc.type==='sys'){
+    h+='<div class="inrow">'+[0,1].map(i=>`<label style="flex:1 1 100%"><b style="color:${i?'var(--c2)':'var(--c1)'};font-size:.8em;width:6em">Equation ${i+1}</b><input class="wide${z.done?' good':''}" id="sys-${S.t}-${S.s}-${i}" data-f="e${i}" value="${esc(z.vals['e'+i]||'')}" placeholder="${i?'2nd equation':'1st equation'}" autocomplete="off" spellcheck="false"${z.done?' disabled':''}></label>`).join('')+'</div>';
+    if(!z.done)h+='<div class="inrow"><button class="btn soft" id="chkBtn">Check</button><span class="tiny">Any correct form works, like <span class="m">y = 20 − x</span>.</span></div>';
+  }else if(sc.type==='table'){
+    const tb=z.tb||{},cell=(r,c,a,b)=>`<span class="tfp"><button class="btn sm${tb[r+'-'+c]===1?' sel':''}" data-tb="${r}-${c}-1"${z.done?' disabled':''}>${a}</button><button class="btn sm${tb[r+'-'+c]===0?' sel':''}" data-tb="${r}-${c}-0"${z.done?' disabled':''}>${b}</button></span>`;
+    h+='<div class="tbl"><span class="h">Point</span><span class="h">Rule 1</span><span class="h">Rule 2</span><span class="h">Solution?</span>'+
+      sc.pts.map((p,r)=>`<b>${p[2]} ${M(pair(p))}</b>${cell(r,0,'✓','✗')}${cell(r,1,'✓','✗')}${cell(r,2,'Yes','No')}`).join('')+'</div>';
+    if(!z.done)h+='<div class="inrow"><button class="btn soft" id="chkBtn">Check</button><span class="tiny">✓ = the comparison is true after you plug in.</span></div>';
+  }else{
+    const ph=z.done?9:z.ph,cls=n=>ph>n?'dn':ph===n?'cur':'wait',k=n=>ph>n?'✓':n+1;
+    const strict=sc.target.op==='<'||sc.target.op==='>';
+    h+=`<div class="phase ${cls(0)}"><span class="k">${k(0)}</span><div><b>Tap two points on the boundary line</b>${ph===0?`<div class="tiny">Points placed: ${z.dp.length} of 2</div><div class="row"><button class="btn soft" id="lineBtn">Check line</button><button class="btn ghost" id="clrBtn">Clear points</button></div>`:''}</div></div>`;
+    h+=`<div class="phase ${cls(1)}"><span class="k">${k(1)}</span><div><b>Solid or dashed?</b>${ph===1?`<div class="row"><button class="btn${z.styNo==='solid'?' no':''}" data-sty="solid">━━ Solid</button><button class="btn${z.styNo==='dashed'?' no':''}" data-sty="dashed">╍╍ Dashed</button></div>`:ph>1?` <span class="tiny">${strict?'Dashed':'Solid'}</span>`:''}</div></div>`;
+    h+=`<div class="phase ${cls(2)}"><span class="k">${k(2)}</span><div><b>Tap a test point to shade</b>${ph===2?'<div class="tiny">Tap any point off the line. If it makes the inequality true, that side is shaded.</div>':''}</div></div>`;
+  }
+  if(z.fb)h+=`<div class="fb ${z.fb.k}">${z.fb.h}</div>`;
+  if(z.done)h+=`<div class="fb ok"><b>${z.shown?'Answer:':'Correct!'}</b> ${T(sc.answer)}</div>`;
+  if(z.done&&S.t===TOPICS.length-1&&S.s===TOPICS[S.t].screens.length-1)h+='<div class="lastq">That was the last question! Tap <b>Finish ✓</b> to see your score.<br><button class="btn pri" id="finBtn">Finish ✓</button></div>';
+  else{
+    const n=sc.hs?sc.hs.length:0,hk=+z.hint||0;
+    h+='<div class="helpz">'+(hk<n?`<button class="btn soft" id="hintBtn">${BULB}${hk?'Still stuck? Next step ('+(hk+1)+' of '+n+')':'I still don’t get it'}</button>`:'')+
+      (sc.type==='drawIn'&&hk?`<button class="btn" id="tutBtn" style="border-color:var(--c2);color:var(--c2)">${PLAY}Watch it step by step</button>`:'')+
+      (hk>=n?'<button class="btn ghost" id="showBtn">Show answer</button>':'')+'</div>'+hintsHTML(sc,z);
+  }
+  $('left').innerHTML=h;$('tools').innerHTML='';
+  drawGraph();bind();save();
+}
+function nlSvg(o){
+  const x0=34,x1=406,X=v=>x0+(v+8)/16*(x1-x0),y=120;
+  let s=`<line class="ax" x1="${x0-14}" y1="${y}" x2="${x1+14}" y2="${y}"/><path d="M${x1+18} ${y}l-8 -4v8zM${x0-18} ${y}l8 -4v8z" fill="var(--axis)"/>`;
+  for(let v=-8;v<=8;v++){s+=`<line x1="${X(v)}" y1="${y-6}" x2="${X(v)}" y2="${y+6}" stroke="var(--axis)" stroke-width="1.4"/><text class="tk" x="${X(v)}" y="${y+24}" text-anchor="middle">${fmt(v)}</text>`}
+  if(o.val!=null){const cx=X(o.val),left=o.op[0]==='<',end=left?x0-10:x1+10,strict=o.op.length===1;
+    s+=`<line x1="${cx}" y1="${y}" x2="${end}" y2="${y}" stroke="var(--brand)" stroke-width="7" stroke-linecap="round"/><path d="M${end+(left?-6:6)} ${y}l${left?12:-12} -9v18z" fill="var(--brand)"/><circle cx="${cx}" cy="${y}" r="8" fill="${strict?'var(--card)':'var(--brand)'}" stroke="var(--brand)" stroke-width="3"/>`;
+    const wd=o.lab.length*7.5+20;s+=`<rect x="${cx-wd/2}" y="${y-58}" width="${wd}" height="26" rx="7" fill="var(--card)" stroke="var(--brand)" stroke-width="1.5"/><text class="pl" style="font-size:13px" x="${cx}" y="${y-40}" text-anchor="middle" fill="var(--brand)">${esc(o.lab)}</text>`}
+  return s;
+}
+function testAnswer(sc){
+  const p=sc.pt;let all=true;
+  const parts=sc.prs.map((r,i)=>{const e=evalTxt(r,p[0],p[1]);all=all&&e.ok;return 'Rule '+(i+1)+': '+e.t+' '+(e.ok?'✓ true':'✗ false')+'.'});
+  return parts.join(' ')+(all?' Both are true, so `'+pair(p)+'` **is** a solution.':' At least one rule is false, so `'+pair(p)+'` is **not** a solution.');
+}
+function renderSummary(){
+  let tot=0,got=0;
+  const rows=TOPICS.map((tp,i)=>{let q=0,f=0;tp.screens.forEach((sc,j)=>{if(sc.type!=='ex'){q++;if((S.st[i+'-'+j]||{}).first)f++}});tot+=q;got+=f;
+    return q?`<div><span class="nm">${esc(tp.name)}</span><span class="bar2"><i style="width:${f/q*100}%"></i></span><span class="sc">${f}/${q}</span></div>`:''}).join('');
+  $('bar').innerHTML='<div class="lab">Finished</div><button class="btn" id="backBtn">'+ARB+'Back</button><button class="btn pri" id="againBtn">Start over</button>';
+  $('tools').innerHTML='';
+  $('left').innerHTML=`<div class="done"><div class="big">✓</div><h2>You’re finished!</h2><p>You completed the whole practice test.</p><p class="score">${got} / ${tot}</p><p class="tiny">right on the first try</p></div><div class="sum">${rows}</div><p class="tiny" style="text-align:center">Show this screen to your teacher. Good luck on the test tomorrow!</p>`;
+  const ls=[R1(Y(1,-2,'>=')),R2(Y(-2,4,'<'))];
+  $('graph').innerHTML=`<svg class="plane" viewBox="0 0 ${SZ} ${SZ}" role="img" aria-label="A system of inequalities with its overlap shaded">${svg(G(V6,ls,{over:1}),null)}</svg>`;
+  $('cap').textContent='Solution region of a system of inequalities';
+  bind();save();
+}
+function go(t,s){stopPlay();S.fin=false;S.t=t;S.s=s;const sc=scr(),z=ss();z.tut=0;
+  if(sc.type==='ex'&&z.rev===0)animPrev=blank(sc.steps[0].g);
+  if(sc.anim&&z.rev===0){playing=true}
+  render();const b=$('left');if(b)b.scrollTop=0;if(playing)schedule()}
+function next(){
+  stopPlay();
+  if(S.fin)return;
+  const sc=scr(),z=ss();
+  if(z.tut){const ts=tutSteps(sc);if((z.trev||0)<ts.length-1){animPrev=ts[z.trev||0].g;z.trev=(z.trev||0)+1;render();return scrollCur()}z.tut=0;return render()}
+  if(sc.type==='ex'&&z.rev<sc.steps.length-1){animPrev=sc.steps[z.rev].g;z.rev++;render();return scrollCur()}
+  if(S.s<TOPICS[S.t].screens.length-1)return go(S.t,S.s+1);
+  if(S.t<TOPICS.length-1)return go(S.t+1,0);
+  S.fin=true;render();
+}
+function scrollCur(){const c=document.querySelector('.stp.cur');if(c&&c.scrollIntoView)try{c.scrollIntoView({block:'nearest'})}catch(e){}}
+function back(){
+  stopPlay();
+  if(S.fin){S.fin=false;return render()}
+  const sc=scr(),z=ss();
+  if(z.tut){if((z.trev||0)>0){z.trev--;return render()}z.tut=0;return render()}
+  if(sc.type==='ex'&&z.rev>0){z.rev--;return render()}
+  if(S.s>0)return go(S.t,S.s-1);
+  if(S.t>0)return go(S.t-1,TOPICS[S.t-1].screens.length-1);
+}
+function eqv(r,t){if(!r||r.op!=='=')return false;const s=Math.max(Math.abs(t.a),Math.abs(t.b),Math.abs(t.c),1)*Math.max(Math.abs(r.a),Math.abs(r.b),Math.abs(r.c),1)*1e-9;
+  return Math.abs(r.a*t.b-r.b*t.a)<s&&Math.abs(r.a*t.c-r.c*t.a)<s&&Math.abs(r.b*t.c-r.c*t.b)<s}
+function check(){
+  const sc=scr(),z=ss();
+  document.querySelectorAll('.inrow input[data-f]').forEach(i=>z.vals[i.dataset.f]=i.value);
+  if(sc.type==='num'){
+    const bad=sc.fields.filter(f=>Math.abs(num(z.vals[f[0]])-f[1])>1e-6);
+    if(sc.fields.some(f=>isNaN(num(z.vals[f[0]]))))z.fb={k:'bad',h:'<b>Almost.</b> Enter a number in every box.'};
+    else if(!bad.length){z.done=1;z.fb=null;if(z.first===null)z.first=true}
+    else{z.first=false;z.fb={k:'bad',h:`<b>Not yet.</b> Check ${bad.map(f=>f[2]?T(f[2]):M(f[0])).join(' and ')}. Redo one step at a time, or open the next hint.`}}
+  }else if(sc.type==='sys'){
+    const typed=[0,1].map(i=>(z.vals['e'+i]||'').trim()),pr=typed.map(s=>s?parseRule(s):null);
+    if(!typed[0]||!typed[1]){z.fb={k:'bad',h:'<b>Almost.</b> Type both equations.'};return render()}
+    const unread=pr.findIndex(r=>!r);
+    if(unread>=0){z.fb={k:'bad',h:'<b>I couldn’t read Equation '+(unread+1)+'.</b> Use only `x`, `y`, numbers, `+`, `−` and one `=`, like '.replace(/`([^`]+)`/g,(_,g)=>M(esc(g)))+M('2x + 3y = 12')+'.'};return render()}
+    const m=pr.map(r=>sc.tp.findIndex(t=>eqv(r,t)));
+    if(m[0]>=0&&m[1]>=0&&m[0]!==m[1]){z.done=1;z.fb=null;if(z.first===null)z.first=true}
+    else{z.first=false;
+      const good=[0,1].filter(i=>m[i]>=0);
+      if(good.length===2)z.fb={k:'bad',h:'<b>Not quite.</b> Both equations say the same thing. You need one equation for each fact in the problem.'};
+      else if(good.length===1)z.fb={k:'bad',h:'<b>Halfway there!</b> Equation '+(good[0]+1)+' is right. Recheck Equation '+(good[0]===0?2:1)+' against the problem, or open a hint.'};
+      else z.fb={k:'bad',h:'<b>Not yet.</b> Neither equation matches the problem. Start by naming what `x` and `y` stand for, then open a hint.'.replace(/`([^`]+)`/g,(_,g)=>M(esc(g)))};
+    }
+  }else if(sc.type==='table'){
+    const tb=z.tb||{},bad=[];let filled=true;
+    sc.pts.forEach((p,r)=>{const a=sat(sc.prs[0],p[0],p[1]),b=sat(sc.prs[1],p[0],p[1]),want=[a,b,a&&b];
+      want.forEach((w,c)=>{const v=tb[r+'-'+c];if(v!==0&&v!==1)filled=false;else if(v!==(w?1:0))bad.push(p[2]+' '+['Rule 1','Rule 2','Solution?'][c])})});
+    if(!filled){z.fb={k:'bad',h:'<b>Almost.</b> Fill in every box in the table.'};return render()}
+    if(!bad.length){z.done=1;z.fb=null;if(z.first===null)z.first=true}
+    else{z.first=false;z.fb={k:'bad',h:'<b>Not yet.</b> Recheck: '+esc(bad.join(', '))+'. Plug the point in and compare.'}}
+  }else if(sc.type==='test'){
+    const p=sc.pt,msgs=[];let filled=true,allOk=true;
+    sc.prs.forEach((r,i)=>{const [Lv,Rv]=testVals(r,p),l=num(z.vals['L'+i]),rv=num(z.vals['R'+i]),tf=z.tf&&z.tf[i],ok=cmp(r.op,Lv,Rv);allOk=allOk&&ok;
+      if(isNaN(l)||isNaN(rv)||(tf!==0&&tf!==1)){filled=false;return}
+      if(Math.abs(l-Lv)>1e-6)msgs.push('Rule '+(i+1)+': recheck the left side.');
+      if(Math.abs(rv-Rv)>1e-6)msgs.push('Rule '+(i+1)+': recheck the right side.');
+      if(Math.abs(l-Lv)<=1e-6&&Math.abs(rv-Rv)<=1e-6&&tf!==(ok?1:0))msgs.push('Rule '+(i+1)+': is '+M(F(Lv)+' '+SYM[r.op]+' '+F(Rv))+' really '+(tf?'true':'false')+'?')});
+    if(!filled||(z.yn!==0&&z.yn!==1)){z.fb={k:'bad',h:'<b>Almost.</b> Fill in both sides for each rule, pick True or False, then answer Yes or No.'};return render()}
+    if(!msgs.length&&z.yn!==(allOk?1:0))msgs.push(allOk?'Both rules are true — so it <b>is</b> a solution.':'A point is a solution only if <b>every</b> rule is true.');
+    if(!msgs.length){z.done=1;z.fb=null;if(z.first===null)z.first=true}
+    else{z.first=false;z.fb={k:'bad',h:'<b>Not yet.</b> '+msgs.join(' ')}}
+  }else{
+    const x=num(z.vals.x),y=num(z.vals.y);
+    if(isNaN(x)||isNaN(y)){z.fb={k:'bad',h:'<b>Almost.</b> Tap the graph or enter both coordinates.'};return render()}
+    z.u=[x,y];
+    if(sc.ans){
+      if(Math.abs(x-sc.ans[0])<1e-6&&Math.abs(y-sc.ans[1])<1e-6){z.done=1;z.fb=null;if(z.first===null)z.first=true}
+      else{z.first=false;z.fb={k:'bad',h:`<b>Not quite.</b> ${M(`(${fmt(x)}, ${fmt(y)})`)} is not on both lines. Find the exact crossing, then check it in both rules.`}}
+    }else{
+      const names=sc.names||sc.rules.map((r,i)=>'Rule '+(i+1));
+      const fails=sc.test.map((l,i)=>sat(l,x,y)?null:names[i]).filter(Boolean);
+      if(!fails.length){z.done=1;z.fb=null;if(z.first===null)z.first=true}
+      else{z.first=false;z.fb={k:'bad',h:`<b>Not quite.</b> ${M(`(${fmt(x)}, ${fmt(y)})`)} fails ${esc(fails.join(' and '))}. Try a point deeper inside the overlap.`}}
+    }
+  }
+  render();
+}
+function bind(){
+  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>go(+b.dataset.t,0));
+  document.querySelectorAll('[data-rew]').forEach(b=>b.onclick=()=>{stopPlay();const z=ss();if(z.tut)z.trev=+b.dataset.rew;else z.rev=+b.dataset.rew;render()});
+  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{
+    const sc=scr(),z=ss(),i=+b.dataset.c,c=sc.choices[i];
+    if(c.ok){z.done=1;z.fb=null;if(z.first===null)z.first=true;render()}
+    else{z.pk.push(i);z.first=false;z.fb={k:'bad',h:`<b>Not quite.</b> ${T(c.why||'Try again.')}`};render();
+      const nb=document.querySelector(`[data-c="${i}"]`);if(nb)nb.classList.add('shake')}
+  });
+  document.querySelectorAll('[data-sty]').forEach(b=>b.onclick=()=>{
+    const sc=scr(),z=ss(),want=(sc.target.op==='<'||sc.target.op==='>')?'dashed':'solid';
+    if(b.dataset.sty===want){z.sty=want;z.ph=2;z.styNo=null;z.fb={k:'ok',h:'<b>Right!</b> '+(want==='dashed'?'No “or equal to”, so the line is dashed.':'“Or equal to” means the line is included: solid.')+' Now tap a test point.'}}
+    else{z.styNo=b.dataset.sty;z.first=false;z.fb={k:'bad',h:'<b>Not quite.</b> '+T(want==='dashed'?'`<` and `>` leave the line out: dashed.':'`≤` and `≥` include the line: solid.')}}
+    render();
+  });
+  document.querySelectorAll('[data-tf]').forEach(b=>b.onclick=()=>{const z=ss(),[i,v]=b.dataset.tf.split(':');z.tf=z.tf||{};z.tf[i]=+v;render()});
+  document.querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>{const z=ss(),[r,c,v]=b.dataset.tb.split('-');z.tb=z.tb||{};z.tb[r+'-'+c]=+v;z.fb=null;render()});
+  document.querySelectorAll('[data-yn]').forEach(b=>b.onclick=()=>{const z=ss();z.yn=+b.dataset.yn;render()});
+  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+  on('nextBtn',next);on('backBtn',back);on('lineBtn',checkLine);
+  on('clrBtn',()=>{const z=ss();z.dp=[];z.fb=null;render()});
+  on('allBtn',()=>{stopPlay();const sc=scr(),z=ss();z.rev=sc.steps.length-1;render()});
+  on('playBtn',togglePlay);on('replayBtn',replay);
+  on('tutBtn',()=>{const z=ss();z.tut=1;z.trev=0;animPrev=blank(tutSteps(scr())[0].g);playing=true;render();schedule()});
+  on('myTurn',()=>{stopPlay();ss().tut=0;render()});
+  on('hintBtn',()=>{const z=ss(),sc=scr();z.hint=Math.min((+z.hint||0)+1,sc.hs.length);render();const hb=document.querySelector('.fb.hint');if(hb&&hb.scrollIntoView)try{hb.scrollIntoView({block:'nearest'})}catch(e){}});
+  on('showBtn',()=>{const sc=scr(),z=ss();z.done=1;z.shown=1;z.fb=null;if(z.first===null)z.first=false;
+    if(sc.type==='num')sc.fields.forEach(f=>z.vals[f[0]]=fmt(f[1]));
+    if(sc.type==='pt'){const a=sc.ans||sc.sample;z.vals={x:fmt(a[0]),y:fmt(a[1])};z.u=a}
+    if(sc.type==='sys'){z.vals.e0=sc.targets[0];z.vals.e1=sc.targets[1]}
+    if(sc.type==='test'){z.tf={};let all=true;sc.prs.forEach((r,i)=>{const [Lv,Rv]=testVals(r,sc.pt),ok=cmp(r.op,Lv,Rv);all=all&&ok;z.vals['L'+i]=fmt(Lv);z.vals['R'+i]=fmt(Rv);z.tf[i]=ok?1:0});z.yn=all?1:0}
+    if(sc.type==='draw'||sc.type==='drawIn'){z.dp=sc.ans.map(p=>p.slice());z.ph=3;z.sp=null}
+    if(sc.type==='table'){z.tb={};sc.pts.forEach((p,r)=>{const a=sat(sc.prs[0],p[0],p[1]),b=sat(sc.prs[1],p[0],p[1]);z.tb[r+'-0']=a?1:0;z.tb[r+'-1']=b?1:0;z.tb[r+'-2']=a&&b?1:0})}
+    render()});
+  on('chkBtn',check);on('againBtn',reset);on('finBtn',next);
+  document.querySelectorAll('.inrow input[data-f]').forEach(i=>{
+    i.oninput=()=>{ss().vals[i.dataset.f]=i.value};
+    i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check()}};
+  });
+}
+function reset(){S={t:0,s:0,st:{},fin:false};render()}
+$('resetBtn').onclick=()=>{const b=$('resetBtn');if(Object.keys(S.st).length&&!b.dataset.sure){b.dataset.sure=1;b.querySelector('span').textContent='Tap again to reset';setTimeout(()=>{delete b.dataset.sure;b.querySelector('span').textContent='Start over'},2500);return}reset()};
+$('fsBtn').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+$('zoomBtn').onclick=()=>{document.body.classList.toggle('zoomed')};
+$('smBtn').onclick=()=>{pref.fs=Math.max(13,pref.fs-2);applyPref()};
+$('lgBtn').onclick=()=>{pref.fs=Math.min(29,pref.fs+2);applyPref()};
+$('swapBtn').onclick=()=>{pref.swap=pref.swap?0:1;applyPref()};
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')document.body.classList.remove('zoomed');
+  const tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA')return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();next()}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();back()}
+});
+document.addEventListener('click',e=>{if(document.body.classList.contains('zoomed')&&!e.target.closest('.gp'))document.body.classList.remove('zoomed')});
+if(S.t>=TOPICS.length||S.s>=TOPICS[S.t].screens.length){S.t=0;S.s=0}
+applyPref();
+if(H&&H.ready)H.ready(d=>{if(d&&d.st){S=d;render()}});
+render();
+}
+</script>
+</body>
+</html>
